@@ -4,17 +4,19 @@ namespace Assingment06
 {
     internal class DeliveryCenter
     {
-        private Shipment[] shipments;
+        // Kept as Shipments[] from the previous assignment.
+        // Shipment and all its child classes can still be stored here.
+        private Shipments[] shipments;
 
         public string? Centername { get; set; }
         public Driver? Driver { get; set; }
 
         public DeliveryCenter()
         {
-            shipments = new Shipment[20];
+            shipments = new Shipments[20];
         }
 
-        public Shipment this[int index]
+        public Shipments this[int index]
         {
             get
             {
@@ -30,7 +32,7 @@ namespace Assingment06
             }
         }
 
-        public Shipment this[string trackingCode]
+        public Shipments this[string trackingCode]
         {
             get
             {
@@ -44,7 +46,7 @@ namespace Assingment06
             }
         }
 
-        public bool AddShipment(Shipment shipment)
+        public bool AddShipment(Shipments shipment)
         {
             if (shipment == null)
                 return false;
@@ -57,16 +59,6 @@ namespace Assingment06
                     return true;
                 }
             }
-
-            return false;
-        }
-
-        // Compatibility overload for old code that stores shipments using the Shipments type.
-        // It accepts objects that are really Shipment instances.
-        public bool AddShipment(Shipments shipment)
-        {
-            if (shipment is Shipment validShipment)
-                return AddShipment(validShipment);
 
             return false;
         }
@@ -127,10 +119,9 @@ namespace Assingment06
                 Console.WriteLine($"Shipment with Tracking Code {trackingCode} not found.");
         }
 
-        // Correctly spelled version plus the old method name below.
         public void FindShipment(string trackingCode)
         {
-            Shipment shipment = this[trackingCode];
+            Shipments shipment = this[trackingCode];
 
             if (shipment != null)
                 Console.WriteLine(shipment);
