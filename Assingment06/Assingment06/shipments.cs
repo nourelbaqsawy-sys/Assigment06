@@ -1,29 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System;
 
 namespace Assingment06
 {
+    // This is the old Assignment 02 base class name.
+    // It is kept so the old members and code style are not lost.
     internal class Shipments
     {
-        public Shipments()
-        {
+        private string trackingcode;
+        private string description;
+        private double _weight;
+        private double deliveryfee;
 
+        public string TrackingCode
+        {
+            get { return trackingcode; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    trackingcode = value;
+            }
         }
 
-        private string? trackingcode;
-        public string? TrackingCode { get { 
-                if (string.IsNullOrWhiteSpace(trackingcode))
-                {
-                    trackingcode = "Unknown";
-                }
-                return trackingcode; } set; }
-
-        private string description;
         public string Description
         {
-            get
-            { return description; }
+            get { return description; }
             set
             {
                 if (!string.IsNullOrWhiteSpace(value))
@@ -33,67 +33,136 @@ namespace Assingment06
 
         public DeliveryAddress Destination { get; set; }
 
-        private int _weight;
-        public int Weight
+        public double Weight
         {
             get { return _weight; }
             set
             {
-                if (_weight > 0)
-                {
+                if (value > 0)
                     _weight = value;
-                }
             }
         }
 
-        private double deliveryfee;
-        public double Deliveryfee { get; private set { if (deliveryfee > 0) { deliveryfee = value; } } }
+        public double DeliveryFee
+        {
+            get { return deliveryfee; }
+            private set
+            {
+                if (value > 0)
+                    deliveryfee = value;
+            }
+        }
+
+        // Kept with the old spelling from Assignment 02.
+        public double Deliveryfee
+        {
+            get { return DeliveryFee; }
+            private set { DeliveryFee = value; }
+        }
 
         public virtual double EstimatedCost
         {
             get
             {
-                return deliveryfee + _weight * 5;
+                return DeliveryFee + Weight * 5;
             }
+        }
+
+        public Shipments()
+            : this("Unknown", 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0))
+        {
         }
 
         public Shipments(string tracking_code)
+            : this(tracking_code, 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0))
         {
-            trackingcode = tracking_code;
-            Weight = 1;
-            Description = "Unknown";
-            Destination = new DeliveryAddress("unknown", "unknown", 0);
-            Deliveryfee = 50;
         }
 
-        public Shipments(string tracking_code, int weight, string description, DeliveryAddress deliveryAddress)
+        public Shipments(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
         {
-            trackingcode = tracking_code;
-            _weight = weight;
-            Description = description;
-            this.Destination = deliveryAddress;
+            trackingcode = string.IsNullOrWhiteSpace(tracking_code) ? "Unknown" : tracking_code;
+            _weight = weight > 0 ? weight : 1;
+            this.description = string.IsNullOrWhiteSpace(description) ? "Unknown" : description;
+            Destination = deliveryAddress;
             deliveryfee = 50;
         }
 
+        protected void PrintBaseDetails()
+        {
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Description   : {Description}");
+            Console.WriteLine($"Weight        : {Weight:0.##} KG");
+            Console.WriteLine($"Delivery Fee  : {DeliveryFee:0.##} EGP");
+        }
+
+        public virtual void PrintShipment()
+        {
+            Console.WriteLine("Shipment");
+            PrintBaseDetails();
+            Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
+        }
+
+        // The old method is kept and now uses the polymorphic print method.
         public void Printallinfo()
         {
-            Console.WriteLine($"tracking code: {TrackingCode},weight:{Weight}, description:{Description},destination:{Destination}, estimated fee : {EstimatedCost}");
+            PrintShipment();
         }
 
-        public double Updatefee(double deliveryfee)
+        public double Updatefee(double newDeliveryFee)
         {
-            if (Deliveryfee > 0)
-            {
-                return Deliveryfee = deliveryfee;
-            }
-            else
-                return Deliveryfee;
+            if (newDeliveryFee > 0)
+                DeliveryFee = newDeliveryFee;
+
+            return DeliveryFee;
         }
 
-        override public string ToString()
+        // Overload 1: replace the current shipment weight.
+        public void UpdateWeight(int newWeight)
         {
-            return $"Tracking Code: --, Weight: 0, Description: ---, Destination: ---, Estimated Cost: 0";
+            if (newWeight > 0)
+                Weight = newWeight;
         }
 
+        // Overload 2: add extra packing weight to the current weight.
+        public void UpdateWeight(double extraPackingWeight)
+        {
+            if (extraPackingWeight > 0)
+                Weight += extraPackingWeight;
+        }
+
+        public override string ToString()
+        {
+            return $"Tracking Code: {TrackingCode}, Weight: {Weight:0.##}, Description: {Description}, Destination: {Destination}, Estimated Cost: {EstimatedCost:0.##}";
+        }
+    }
+
+    // Shipment is the Assignment 03 base class.
+    // Its overrides stay virtual, so the child classes can override them again.
+    internal class Shipment : Shipments
+    {
+        public Shipment()
+            : base()
+        {
+        }
+
+        public Shipment(string tracking_code)
+            : base(tracking_code)
+        {
+        }
+
+        public Shipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
+            : base(tracking_code, weight, description, deliveryAddress)
+        {
+        }
+
+        public override double EstimatedCost
+        {
+            get { return base.EstimatedCost; }
+        }
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+        }
     }
 }
