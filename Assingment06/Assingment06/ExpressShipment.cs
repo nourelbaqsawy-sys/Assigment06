@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System;
 
 namespace Assingment06
 {
-    internal class ExpressShipment: Shipments
+    internal class ExpressShipment : Shipment
     {
         private decimal extraFee;
 
@@ -12,15 +10,11 @@ namespace Assingment06
         {
             get { return extraFee; }
             set
-            { 
+            {
                 if (value > 0)
-                {
                     extraFee = value;
-                }
                 else
-                {
                     extraFee = 0;
-                }
             }
         }
 
@@ -28,27 +22,29 @@ namespace Assingment06
         {
             get
             {
-                return Deliveryfee + Weight * 5 + (double)ExtraFee;
+                return DeliveryFee + Weight * 5 + (double)ExtraFee;
             }
         }
 
-        public ExpressShipment(string tracking_code, int weight, string description, DeliveryAddress deliveryAddress, decimal extraFee) : base(tracking_code, weight, description, deliveryAddress)
+        public ExpressShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal extraFee)
+            : base(tracking_code, weight, description, deliveryAddress)
         {
-            TrackingCode = tracking_code;
-            Weight = weight;
-            Description = description;
-            Destination = deliveryAddress;
             ExtraFee = extraFee;
         }
 
+        public override void PrintShipment()
+        {
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Express Shipment");
+            PrintBaseDetails();
+            Console.WriteLine($"Extra Fee     : {ExtraFee:0.##} EGP");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
+        }
+
+        // Kept from the previous version of the project.
         public void DisplayShipmentDetails()
         {
-            Console.WriteLine($"Tracking Code: {TrackingCode}");
-            Console.WriteLine($"Description: {Description}");
-            Console.WriteLine($"Weight: {Weight}");
-            Console.WriteLine($"Delivery Fee: {Deliveryfee}");
-            Console.WriteLine($"Extra Fee: {ExtraFee}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            PrintShipment();
         }
     }
 }
