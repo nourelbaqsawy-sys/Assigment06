@@ -61,6 +61,16 @@ namespace Assingment06
             return false;
         }
 
+        // Compatibility overload for old code that stores shipments using the Shipments type.
+        // It accepts objects that are really Shipment instances.
+        public bool AddShipment(Shipments shipment)
+        {
+            if (shipment is Shipment validShipment)
+                return AddShipment(validShipment);
+
+            return false;
+        }
+
         public bool RemoveShipment(string trackingCode)
         {
             for (int i = 0; i < shipments.Length; i++)
