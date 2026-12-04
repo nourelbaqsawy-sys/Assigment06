@@ -1,23 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System;
 
 namespace Assingment06
 {
-    internal class StanderdShipment : Shipments
+    internal class StandardShipment : Shipment
     {
-       public StanderdShipment()
+        public StandardShipment()
+            : base()
         {
-
         }
-        public StanderdShipment(string tracking_code, int weight, string description, DeliveryAddress deliveryAddress) : base(tracking_code, weight, description, deliveryAddress)
+
+        public StandardShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
+            : base(tracking_code, weight, description, deliveryAddress)
         {
-            TrackingCode = tracking_code;
-            Weight = weight;
-            Description = description;
-            Destination = deliveryAddress;
+        }
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Standard Shipment");
+            PrintBaseDetails();
+            Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
         }
     }
-    
-}
 
+    // Old spelling kept for code that used StanderdShipment in Assignment 02.
+    internal class StanderdShipment : StandardShipment
+    {
+        public StanderdShipment()
+            : base()
+        {
+        }
+
+        public StanderdShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
+            : base(tracking_code, weight, description, deliveryAddress)
+        {
+        }
+    }
+}
