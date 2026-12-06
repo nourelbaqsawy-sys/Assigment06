@@ -2,10 +2,11 @@ using System;
 
 namespace Assingment06
 {
-    // This is the old Assignment 02 base class name.
-    // It is kept so the old members and code style are not lost.
-    internal class Shipments
+    internal abstract class Shipments : ITrackable, IInsurable
     {
+
+        public string Status { get; set; } = "Unknown";
+
         private string trackingcode;
         private string description;
         private double _weight;
@@ -53,38 +54,39 @@ namespace Assingment06
             }
         }
 
-        // Kept with the old spelling from Assignment 02.
         public double Deliveryfee
         {
             get { return DeliveryFee; }
             private set { DeliveryFee = value; }
         }
 
-        public virtual double EstimatedCost
+        public abstract double EstimatedCost
         {
-            get
-            {
-                return DeliveryFee + Weight * 5;
-            }
+            get;
         }
 
         public Shipments()
-            : this("Unknown", 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0))
+            : this("Unknown", 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0) , "Unknown")
         {
         }
 
         public Shipments(string tracking_code)
-            : this(tracking_code, 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0))
+            : this(tracking_code, 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0) , "Unknown")
         {
         }
 
-        public Shipments(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
+        public Shipments(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress , string status)
         {
             trackingcode = string.IsNullOrWhiteSpace(tracking_code) ? "Unknown" : tracking_code;
             _weight = weight > 0 ? weight : 1;
             this.description = string.IsNullOrWhiteSpace(description) ? "Unknown" : description;
             Destination = deliveryAddress;
+            Status = status;
             deliveryfee = 50;
+        }
+
+        public Shipments(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, string status, object status1) : this(tracking_code, weight, description, deliveryAddress, status)
+        {
         }
 
         protected void PrintBaseDetails()
@@ -93,16 +95,13 @@ namespace Assingment06
             Console.WriteLine($"Description   : {Description}");
             Console.WriteLine($"Weight        : {Weight:0.##} KG");
             Console.WriteLine($"Delivery Fee  : {DeliveryFee:0.##} EGP");
+            Console.WriteLine($"Status        : {Status}");
+
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine("Shipment");
-            PrintBaseDetails();
-            Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
-        }
+        public abstract void PrintShipment();
 
-        // The old method is kept and now uses the polymorphic print method.
+
         public void Printallinfo()
         {
             PrintShipment();
@@ -116,14 +115,12 @@ namespace Assingment06
             return DeliveryFee;
         }
 
-        // Overload 1: replace the current shipment weight.
         public void UpdateWeight(int newWeight)
         {
             if (newWeight > 0)
                 Weight = newWeight;
         }
 
-        // Overload 2: add extra packing weight to the current weight.
         public void UpdateWeight(double extraPackingWeight)
         {
             if (extraPackingWeight > 0)
@@ -134,35 +131,20 @@ namespace Assingment06
         {
             return $"Tracking Code: {TrackingCode}, Weight: {Weight:0.##}, Description: {Description}, Destination: {Destination}, Estimated Cost: {EstimatedCost:0.##}";
         }
-    }
 
-    // Shipment is the Assignment 03 base class.
-    // Its overrides stay virtual, so the child classes can override them again.
-    internal class Shipment : Shipments
-    {
-        public Shipment()
-            : base()
+        public void UpdateStatus(string status)
         {
-        }
 
-        public Shipment(string tracking_code)
-            : base(tracking_code)
-        {
-        }
+      
+            Status = status;
+        
+         }
 
-        public Shipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
-            : base(tracking_code, weight, description, deliveryAddress)
+        public virtual decimal CalculateInsurance()
         {
-        }
-
-        public override double EstimatedCost
-        {
-            get { return base.EstimatedCost; }
-        }
-
-        public override void PrintShipment()
-        {
-            base.PrintShipment();
+            throw new NotImplementedException();
         }
     }
+
+
 }

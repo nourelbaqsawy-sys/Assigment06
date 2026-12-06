@@ -2,15 +2,27 @@ using System;
 
 namespace Assingment06
 {
-    internal class StandardShipment : Shipment
+    internal class StandardShipment : Shipments , ITrackable, IInsurable
     {
+        override public decimal CalculateInsurance()
+        {
+            return (decimal)(EstimatedCost * 0.05);
+        }
+        public override double EstimatedCost
+        {
+            get
+            {
+                return DeliveryFee + Weight * 5;
+            }
+        }
+
         public StandardShipment()
             : base()
         {
         }
 
-        public StandardShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
-            : base(tracking_code, weight, description, deliveryAddress)
+        public StandardShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress ,string status)
+            : base(tracking_code, weight, description, deliveryAddress, status)
         {
         }
 
@@ -21,19 +33,11 @@ namespace Assingment06
             PrintBaseDetails();
             Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
         }
-    }
 
-    // Old spelling kept for code that used StanderdShipment in Assignment 02.
-    internal class StanderdShipment : StandardShipment
-    {
-        public StanderdShipment()
-            : base()
+        public void updateStatus(string status)
         {
-        }
-
-        public StanderdShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
-            : base(tracking_code, weight, description, deliveryAddress)
-        {
+            Status = status;
         }
     }
+
 }

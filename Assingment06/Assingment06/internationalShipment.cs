@@ -2,11 +2,12 @@ using System;
 
 namespace Assingment06
 {
-    internal class InternationalShipment : Shipment
+    internal class InternationalShipment : Shipments , ITrackable, IInsurable
     {
         private decimal customsFee;
         private string destinationCountry = "Unknown";
 
+       
         public decimal CustomsFee
         {
             get { return customsFee; }
@@ -19,7 +20,6 @@ namespace Assingment06
             }
         }
 
-        // Old property name kept for compatibility with the previous file.
         public decimal CustomFee
         {
             get { return CustomsFee; }
@@ -44,11 +44,12 @@ namespace Assingment06
             }
         }
 
-        public InternationalShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal customsFee, string destinationCountry)
-            : base(tracking_code, weight, description, deliveryAddress)
+        public InternationalShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal customsFee, string destinationCountry , string status)
+            : base(tracking_code, weight, description, deliveryAddress, status)
         {
             CustomsFee = customsFee;
             DestinationCountry = destinationCountry;
+            Status = status;
         }
 
         public override void PrintShipment()
@@ -68,19 +69,14 @@ namespace Assingment06
             Console.WriteLine($"Customs Fee: {CustomsFee:0.##} EGP");
         }
 
-        // Kept from the previous version of the project.
         public void DisplayShipmentDetails()
         {
             PrintShipment();
         }
-    }
 
-    // Old class name kept for existing code.
-    internal class internationalShipment : InternationalShipment
-    {
-        public internationalShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal customsFee, string destinationCountry)
-            : base(tracking_code, weight, description, deliveryAddress, customsFee, destinationCountry)
+       public override decimal CalculateInsurance()
         {
+            return (decimal)(EstimatedCost * 0.12);
         }
     }
 }

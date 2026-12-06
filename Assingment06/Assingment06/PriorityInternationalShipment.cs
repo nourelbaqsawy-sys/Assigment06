@@ -4,12 +4,11 @@ namespace Assingment06
 {
     internal class PriorityInternationalShipment : InternationalShipment
     {
-        public PriorityInternationalShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal customsFee, string destinationCountry)
-            : base(tracking_code, weight, description, deliveryAddress, customsFee, destinationCountry)
+        public PriorityInternationalShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal customsFee, string destinationCountry, string status)
+            : base(tracking_code, weight, description, deliveryAddress, customsFee, destinationCountry, status)
         {
         }
 
-        // This override is sealed, so classes inheriting from this class cannot override it again.
         public sealed override void GenerateCustomsReport()
         {
             Console.WriteLine("Priority International Customs Report");

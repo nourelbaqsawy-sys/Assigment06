@@ -2,9 +2,11 @@ using System;
 
 namespace Assingment06
 {
-    internal class ExpressShipment : Shipment
+    internal class ExpressShipment : Shipments , ITrackable, IInsurable
     {
+
         private decimal extraFee;
+
 
         public decimal ExtraFee
         {
@@ -26,10 +28,11 @@ namespace Assingment06
             }
         }
 
-        public ExpressShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal extraFee)
-            : base(tracking_code, weight, description, deliveryAddress)
+        public ExpressShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal extraFee , string status)
+            : base(tracking_code, weight, description, deliveryAddress, status)
         {
             ExtraFee = extraFee;
+            Status = status;
         }
 
         public override void PrintShipment()
@@ -41,10 +44,14 @@ namespace Assingment06
             Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
         }
 
-        // Kept from the previous version of the project.
         public void DisplayShipmentDetails()
         {
             PrintShipment();
+        }
+        
+        public override decimal CalculateInsurance()
+        {
+            return (decimal)(EstimatedCost * 0.08);
         }
     }
 }
