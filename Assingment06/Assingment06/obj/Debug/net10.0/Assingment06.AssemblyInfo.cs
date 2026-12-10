@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Assingment06")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8dde2053990e37d45e5b9c8a86951ec7c2fb5dab")]
 [assembly: System.Reflection.AssemblyProductAttribute("Assingment06")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Assingment06")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

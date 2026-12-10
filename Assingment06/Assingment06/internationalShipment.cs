@@ -2,7 +2,7 @@ using System;
 
 namespace Assingment06
 {
-    internal class InternationalShipment : Shipment
+    internal class InternationalShipment : Shipments
     {
         private decimal customsFee;
         private string destinationCountry = "Unknown";
@@ -19,7 +19,6 @@ namespace Assingment06
             }
         }
 
-        // Old property name kept for compatibility with the previous file.
         public decimal CustomFee
         {
             get { return CustomsFee; }
@@ -68,19 +67,9 @@ namespace Assingment06
             Console.WriteLine($"Customs Fee: {CustomsFee:0.##} EGP");
         }
 
-        // Kept from the previous version of the project.
         public void DisplayShipmentDetails()
         {
             PrintShipment();
-        }
-    }
-
-    // Old class name kept for existing code.
-    internal class internationalShipment : InternationalShipment
-    {
-        public internationalShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress, decimal customsFee, string destinationCountry)
-            : base(tracking_code, weight, description, deliveryAddress, customsFee, destinationCountry)
-        {
         }
     }
 }

@@ -4,8 +4,7 @@ namespace Assingment06
 {
     internal class DeliveryCenter
     {
-        // Kept as Shipments[] from the previous assignment.
-        // Shipment and all its child classes can still be stored here.
+        
         private Shipments[] shipments;
 
         public string? Centername { get; set; }
@@ -90,7 +89,6 @@ namespace Assingment06
             {
                 if (shipments[i] != null)
                 {
-                    // Dynamic binding: the correct override runs for this shipment object.
                     shipments[i].PrintShipment();
                 }
             }
@@ -98,7 +96,6 @@ namespace Assingment06
             Console.WriteLine("==========================================");
         }
 
-        // Kept from Assignment 02.
         public void DisplayShipments(string trackingCode)
         {
             Console.WriteLine($"Delivery Center: {Centername}");
@@ -135,12 +132,4 @@ namespace Assingment06
         }
     }
 
-    // Old class name kept for code that used deliveryCenter.
-    internal class deliveryCenter : DeliveryCenter
-    {
-        public deliveryCenter()
-            : base()
-        {
-        }
-    }
 }

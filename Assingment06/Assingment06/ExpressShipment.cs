@@ -2,7 +2,7 @@ using System;
 
 namespace Assingment06
 {
-    internal class ExpressShipment : Shipment
+    internal class ExpressShipment : Shipments
     {
         private decimal extraFee;
 
@@ -41,7 +41,6 @@ namespace Assingment06
             Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
         }
 
-        // Kept from the previous version of the project.
         public void DisplayShipmentDetails()
         {
             PrintShipment();

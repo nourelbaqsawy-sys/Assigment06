@@ -9,7 +9,6 @@ namespace Assingment06
         {
         }
 
-        // This override is sealed, so classes inheriting from this class cannot override it again.
         public sealed override void GenerateCustomsReport()
         {
             Console.WriteLine("Priority International Customs Report");

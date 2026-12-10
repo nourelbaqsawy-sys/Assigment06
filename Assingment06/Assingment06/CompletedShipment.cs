@@ -2,8 +2,7 @@ using System;
 
 namespace Assingment06
 {
-    // A sealed class cannot be inherited by another class.
-    internal sealed class CompletedShipment : Shipment
+    internal sealed class CompletedShipment : Shipments
     {
         public CompletedShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
             : base(tracking_code, weight, description, deliveryAddress)

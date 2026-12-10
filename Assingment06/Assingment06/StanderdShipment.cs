@@ -2,7 +2,7 @@ using System;
 
 namespace Assingment06
 {
-    internal class StandardShipment : Shipment
+    internal class StandardShipment : Shipments
     {
         public StandardShipment()
             : base()
@@ -23,17 +23,5 @@ namespace Assingment06
         }
     }
 
-    // Old spelling kept for code that used StanderdShipment in Assignment 02.
-    internal class StanderdShipment : StandardShipment
-    {
-        public StanderdShipment()
-            : base()
-        {
-        }
-
-        public StanderdShipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
-            : base(tracking_code, weight, description, deliveryAddress)
-        {
-        }
-    }
+   
 }

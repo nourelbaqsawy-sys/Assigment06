@@ -2,10 +2,11 @@ using System;
 
 namespace Assingment06
 {
-    // This is the old Assignment 02 base class name.
-    // It is kept so the old members and code style are not lost.
-    internal class Shipments
+
+    internal partial class  Shipments : ICloneable
     {
+
+        public static int shipmentscount;
         private string trackingcode;
         private string description;
         private double _weight;
@@ -53,7 +54,6 @@ namespace Assingment06
             }
         }
 
-        // Kept with the old spelling from Assignment 02.
         public double Deliveryfee
         {
             get { return DeliveryFee; }
@@ -71,11 +71,15 @@ namespace Assingment06
         public Shipments()
             : this("Unknown", 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0))
         {
+            shipmentscount++;
+
         }
 
         public Shipments(string tracking_code)
             : this(tracking_code, 1, "Unknown", new DeliveryAddress("unknown", "unknown", 0))
         {
+            shipmentscount++;
+
         }
 
         public Shipments(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
@@ -85,6 +89,7 @@ namespace Assingment06
             this.description = string.IsNullOrWhiteSpace(description) ? "Unknown" : description;
             Destination = deliveryAddress;
             deliveryfee = 50;
+            shipmentscount++;
         }
 
         protected void PrintBaseDetails()
@@ -102,7 +107,6 @@ namespace Assingment06
             Console.WriteLine($"Estimated Cost: {EstimatedCost:0.##} EGP");
         }
 
-        // The old method is kept and now uses the polymorphic print method.
         public void Printallinfo()
         {
             PrintShipment();
@@ -116,14 +120,12 @@ namespace Assingment06
             return DeliveryFee;
         }
 
-        // Overload 1: replace the current shipment weight.
         public void UpdateWeight(int newWeight)
         {
             if (newWeight > 0)
                 Weight = newWeight;
         }
 
-        // Overload 2: add extra packing weight to the current weight.
         public void UpdateWeight(double extraPackingWeight)
         {
             if (extraPackingWeight > 0)
@@ -134,35 +136,42 @@ namespace Assingment06
         {
             return $"Tracking Code: {TrackingCode}, Weight: {Weight:0.##}, Description: {Description}, Destination: {Destination}, Estimated Cost: {EstimatedCost:0.##}";
         }
-    }
 
-    // Shipment is the Assignment 03 base class.
-    // Its overrides stay virtual, so the child classes can override them again.
-    internal class Shipment : Shipments
-    {
-        public Shipment()
-            : base()
+        public void CopyShipment (Shipments shipment1 , Shipments shipment2)
         {
+            shipment2 = shipment1; 
         }
 
-        public Shipment(string tracking_code)
-            : base(tracking_code)
+        public Shipments ShallowCopy ()
         {
+            return (Shipments)this.MemberwiseClone();
+
         }
 
-        public Shipment(string tracking_code, double weight, string description, DeliveryAddress deliveryAddress)
-            : base(tracking_code, weight, description, deliveryAddress)
+        public object Clone()
         {
+            throw new NotImplementedException();
         }
 
-        public override double EstimatedCost
+        public Shipments DeepCopy ()
         {
-            get { return base.EstimatedCost; }
+            Shipments shipment = (Shipments)this.MemberwiseClone();
+            Destination = new DeliveryAddress(Destination.City, Destination.Street, Destination.BuildingNumber);
+            return shipment;
+        }
+         static Shipments()
+        {
+            Console.WriteLine("Shipments initialized.");
+            shipmentscount++;
         }
 
-        public override void PrintShipment()
+        public static void gettotalshipments ()
         {
-            base.PrintShipment();
+            Console.WriteLine($"the total shipments now is {shipmentscount}");
+        }
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Console.WriteLine($"Tracking status changed to: {newStatus}");
         }
     }
 }

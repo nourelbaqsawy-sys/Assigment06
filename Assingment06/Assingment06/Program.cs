@@ -10,121 +10,115 @@ namespace Assingment06
             // Part 01 - Theoretical Questions
             // =========================
 
-            // Q1 - Overloading, Overriding, and Binding
-            // a) Method Overloading means using the same method name more than once in the
-            // same class, but with different parameter lists (different number or types of
-            // parameters). The compiler chooses which overloaded method to call, so it is
-            // an example of compile-time polymorphism.
-            //
-            // Method Overriding means a child class gives a new implementation to an
-            // inherited virtual method using the same signature. The method that runs
-            // depends on the real object type, so it is an example of run-time polymorphism.
-            //
-            // b) Static Binding happens at compile time. The compiler decides which method
-            // to call using the declared type and the method signature. It is used with
-            // methods that are not virtual.
-            //
-            // Dynamic Binding happens at run time. When a virtual method is called through
-            // a base-class reference, C# checks the real object type and runs its override.
-            //
-            // Q2 - Sealed Classes and Methods
-            // a) sealed on a class prevents other classes from inheriting from it.
-            // CompletedShipment is sealed, so another class cannot inherit from it.
-            //
-            // b) A sealed class prevents inheritance from the whole class. A sealed method
-            // prevents child classes from overriding that specific method again.
-            //
-            // c) A sealed method cannot be overridden again. It must be an override of a
-            // virtual method, and the sealed keyword stops further overriding at compile time.
+                /* Q1 -a- it copy the the value of the old variable to the new one 
+                 * 
+                 *   c- copying by the value makes a new object with the same values of the old one and copying by ref is making the new object point to the data of the old object in the heap so changing a value of one of them makes the other one change too
 
-            // =========================
-            // Part 02 - Practical
-            // =========================
 
-            // a) Create a Driver.
-            Driver driver = new Driver(1, "Ahmed Mohamed", "01000000000");
+                Q2 - a- shallow copy is copying the old object data from the surface leaving the chance of changing of the two obj to happen 
+                    b- deep copy is copying the old obj data independently and making a new copy of them in the new obj 
+                    c - both obj point to the same ref so the change in one of them makes the other change too
+                    d - the new obj has its own copy of the data so changing in them doesn't affect the other 
+                    e - when we have a class contains anthoer class as a prop avoiding the unwanted  change in data 
 
-            // b) Create a DeliveryCenter.
-            DeliveryCenter DC = new DeliveryCenter();
+                Q3 - a- static feild is a property that can be accessed in the class it self without the need to create a new obj 
+                    b- static method is a method that can be accessed in the class it self without the need to create a new obj 
+                    c- static constructor is a constructor that can be accessed in the class it self without the need to create a new obj 
+                    d- static class is a class that can be accessed in the class it self without the need to create a new obj and we can't make an obj from a static class 
 
-            // c) Assign the Driver to the DeliveryCenter.
-            DC.Centername = "Main Delivery Center";
-            DC.Driver = driver;
+                Q4 - a- extention method is a method needed to be added to the program and most likely its implemented by anthor developer that doesn't have the access of the orignal code so he makes a static class and a static method to he can extent and get whats needed
+                    b - this 
+                    c - the static class and the static method
+                    d -  yes it can 
 
-            // d) Create one StandardShipment.
-            DeliveryAddress add01 = new DeliveryAddress("Cairo", "El-Maadi", 12);
-            Shipment ship1 = new StandardShipment("SH001", 3, "Laptop", add01);
-            ship1.Updatefee(80);
 
-            // e) Create one ExpressShipment.
-            DeliveryAddress add02 = new DeliveryAddress("Damietta", "El-Aser", 15);
-            Shipment ship2 = new ExpressShipment("SH002", 2, "Mobile Phone", add02, 30m);
-            ship2.Updatefee(60);
+                 Q5 - a - partial class is a class that have the key word partial in it so we can split the class into several files  that make it more organazied 
+                    b- to organize the code and make it easy  to read and understand 
+                    c - partial method is a method that can be declared in one line and later implement it 
+                      d-   if the method is not implemented the compiler will  remove the call for it 
+   
 
-            // f) Create one InternationalShipment.
-            DeliveryAddress add03 = new DeliveryAddress("Alex", "El-Montazah", 20);
-            Shipment ship3 = new InternationalShipment("SH003", 8, "Television", add03, 100m, "Germany");
-            ship3.Updatefee(120);
+            */
+            
 
-            // g) Add all shipments to the DeliveryCenter.
-            DC.AddShipment(ship1);
-            DC.AddShipment(ship2);
-            DC.AddShipment(ship3);
+            Shipments ship1 = new Shipments("123456", 10.5, "Electronics", new DeliveryAddress("123 Main St", "New York", 010001));
+            Shipments ship2 = new Shipments(null!);
 
-            // h) Print all shipments using PrintAllShipments().
-            DC.PrintAllShipments();
+            ship2.CopyShipment(ship1 , ship2);
+            ship2.PrintShipment();
 
-            // i) Call DeliveryHelper.PrintShipmentDetails() for each shipment.
-            Console.WriteLine();
-            Console.WriteLine("Printing Using DeliveryHelper...");
-            DeliveryHelper.PrintShipmentDetails(ship1);
-            DeliveryHelper.PrintShipmentDetails(ship2);
-            DeliveryHelper.PrintShipmentDetails(ship3);
+            Console.WriteLine("#######################################################################");
 
-            // j) Demonstrate both versions of UpdateWeight().
-            Console.WriteLine();
-            Console.WriteLine("==========================================");
-            Console.WriteLine("Updating Weight...");
-            Console.WriteLine($"Original Weight : {ship1.Weight:0.##} KG");
 
-            ship1.UpdateWeight(5);
-            Console.WriteLine($"Updated Weight  : {ship1.Weight:0.##} KG");
 
-            ship1.UpdateWeight(0.5);
-            Console.WriteLine($"Updated Weight After Packing : {ship1.Weight:0.##} KG");
+            //=============================================================================================================================================
 
-            // k) Build a Shipment[] with different shipment types and print in a loop.
-            Console.WriteLine();
-            Console.WriteLine("==========================================");
-            Console.WriteLine("Printing Using Shipment[]...");
 
-            Shipment[] mixedShipments = { ship1, ship2, ship3 };
+            Shipments ship3 = ship1.ShallowCopy();
+            ship3.PrintShipment();
+            Console.WriteLine("#######################################################################");
+            ship1.PrintShipment();
 
-            foreach (Shipment shipment in mixedShipments)
-            {
-                shipment.PrintShipment();
-            }
+            ship3.Destination.City = "LA";
+            Console.WriteLine("#######################################################################");
 
-            // l) Demonstrate the sealed class and sealed method.
-            CompletedShipment completedShipment = new CompletedShipment(
-                "SH004", 1, "Documents",
-                new DeliveryAddress("Cairo", "Nasr City", 10));
+            Console.WriteLine($"Ship1 Destination: {ship1.Destination.City}");
+            Console.WriteLine($"Ship3 Destination: {ship3.Destination.City}");
+            Console.WriteLine("#######################################################################");
 
-            PriorityInternationalShipment priorityShipment = new PriorityInternationalShipment(
-                "SH005", 4, "Laptop", new DeliveryAddress("Cairo", "New Cairo", 8),
-                75m, "France");
 
-            // CompletedShipment is sealed, so this is not allowed:
-            // class MyCompletedShipment : CompletedShipment { }
-            //
-            // GenerateCustomsReport() is sealed in PriorityInternationalShipment.
-            // A class inheriting from PriorityInternationalShipment cannot override it again.
-            priorityShipment.GenerateCustomsReport();
+            //==============================================================================================================================================
 
-            // completedShipment is created to demonstrate the sealed class.
-            // It can still be used normally; it just cannot be a parent class.
+            Shipments ship4 = ship1.DeepCopy();
+            ship4.PrintShipment();
+            Console.WriteLine("#######################################################################");
+            ship1.PrintShipment();
 
-            Console.WriteLine("==========================================");
+            ship4.Destination.City = "Chicago";
+            Console.WriteLine("#######################################################################");
+
+            Console.WriteLine($"Ship1 Destination: {ship1.Destination.City}");
+            Console.WriteLine($"Ship4 Destination: {ship4.Destination.City}");
+            Console.WriteLine("#######################################################################");
+
+
+
+            //=============================================================================================================================================
+
+
+            Console.WriteLine(Shipments.shipmentscount);
+
+
+            Console.WriteLine("=======================================================================================");
+
+
+            //==============================================================================================================================================
+
+
+            Shipments.gettotalshipments();
+
+            Console.WriteLine("=======================================================================================");
+
+
+            //=================================================================================================================================================
+
+
+            DeliveryUtilities.PrintSystemTitle();
+            Console.WriteLine("=================================================================");
+
+            //=================================================================================================================================================
+
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Extension Methods");
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine(ship1.GetSummary());
+
+            DeliveryUtilities.PrintSeparator();
+
+            //=================================================================================================================================================
+
         }
     }
 }
